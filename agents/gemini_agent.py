@@ -1,21 +1,13 @@
 from browser.ai_studio import AIStudio
-import time
+from agents.conversation import Conversation
 
 
 class GeminiAgent:
 
-    def ask(self, prompt):
+    def new_chat(self):
 
         studio = AIStudio()
 
-        studio.type_prompt(prompt)
+        studio.new_chat()
 
-        studio.submit()
-
-        time.sleep(8)
-
-        answer = studio.read_response()
-
-        studio.close()
-
-        return answer
+        return Conversation(studio)

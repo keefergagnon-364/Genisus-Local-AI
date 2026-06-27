@@ -1,6 +1,8 @@
 from browser.browser_manager import BrowserManager
 from browser.selectors import *
 
+import time
+
 
 class AIStudio:
 
@@ -22,6 +24,38 @@ class AIStudio:
 
         self.page.keyboard.press("Control+Enter")
 
+    def wait_for_response(self, timeout=120):
+
+        responses = self.page.locator(RESPONSE)
+
+        previous = ""
+
+        unchanged = 0
+
+        start = time.time()
+
+        while True:
+
+            current = responses.last.inner_text()
+
+            if current != previous:
+
+                previous = current
+                unchanged = 0
+
+            else:
+
+                unchanged += 1
+
+            if unchanged >= 4:
+                break
+
+            if time.time() - start > timeout:
+                raise TimeoutError("Gemini took too long to respond.")
+
+            time.sleep(0.5)
+
+
     def read_response(self):
 
         responses = self.page.locator(RESPONSE)
@@ -31,3 +65,12 @@ class AIStudio:
     def close(self):
 
         self.browser.disconnect()
+
+
+    def new_chat(self):
+
+         self.page.goto("https://aistudio.google.com")
+
+         self.page.wait_for_load_state("networkidle")
+
+         self.page.locator(PROMPT_BOX).wait_for(state="visible")

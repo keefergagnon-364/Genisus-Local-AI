@@ -1,22 +1,18 @@
 from agents.gemini_agent import GeminiAgent
 
 
-def main():
+gemini = GeminiAgent()
 
-    gemini = GeminiAgent()
+chat = gemini.new_chat()
 
-    answer = gemini.ask(
-        "Reply with exactly: Hello from GeminiAgent"
-    )
+print(chat.ask("Say hello."))
 
-    print()
+print()
 
-    print("=" * 50)
+print(chat.ask("What did I just ask you?"))
 
-    print(answer)
+print()
 
-    print("=" * 50)
+print(chat.history)
 
-
-if __name__ == "__main__":
-    main()
+chat.close()
